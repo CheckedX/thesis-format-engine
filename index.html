@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="学术论文格式智能标准化平台 - 北京第二外国语学院本科生毕业论文格式辅助工具" />
+  <title>学术论文格式智能标准化平台 | 北京第二外国语学院</title>
+  <link rel="preconnect" href="https://fonts.googleapis.cn">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container">
+        <div class="header-content">
+          <h1>学术论文格式智能标准化平台</h1>
+          <p class="subtitle">北京第二外国语学院 · 本科生毕业论文格式辅助工具</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="container">
+        <!-- Step Indicator -->
+        <div class="step-indicator">
+          <div class="step step-active" id="step-upload">1</div>
+          <span class="step-label">上传文件</span>
+          <div class="step-divider"></div>
+          <div class="step step-pending" id="step-process">2</div>
+          <span class="step-label">智能处理</span>
+          <div class="step-divider"></div>
+          <div class="step step-pending" id="step-result">3</div>
+          <span class="step-label">下载结果</span>
+        </div>
+
+        <!-- Upload Section -->
+        <section id="upload-section" class="section">
+          <div class="card">
+            <h2>上传论文文件</h2>
+            <p class="section-desc">支持 DOCX 和 PDF 格式，文件大小不超过 50MB</p>
+
+            <div class="upload-zone" id="upload-zone">
+              <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <p class="upload-text">点击或拖拽文件到此处上传</p>
+              <p class="upload-hint">支持 .docx, .pdf 格式</p>
+              <input type="file" id="file-input" accept=".docx,.pdf" hidden>
+            </div>
+
+            <!-- Error Section -->
+            <div id="error-section" class="alert alert-error" style="display: none; margin-top: 20px;">
+              <strong>处理失败</strong>
+              <p id="error-message"></p>
+            </div>
+          </div>
+
+          <!-- Privacy Notice -->
+          <div class="privacy-notice">
+            <svg class="privacy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <div class="privacy-content">
+              <strong>数据安全承诺</strong>
+              <p>本系统不存储、不联网检索、不用于模型训练。上传文件仅保存在内存中处理，完成后立即销毁，符合学术数据安全规范。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Processing Section -->
+        <section id="processing-section" class="section" style="display: none;">
+          <div class="card">
+            <h2>正在处理</h2>
+            <p class="section-desc">正在对 <span id="file-name" class="file-name"></span> 进行格式标准化</p>
+
+            <div class="progress-section">
+              <div class="progress-header">
+                <span id="status-message" class="status-message">正在解析文档结构...</span>
+                <span id="progress-text" class="progress-text">0%</span>
+              </div>
+              <div class="progress-bar">
+                <div id="progress-bar" class="progress-bar-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="log-section">
+              <h3>处理日志</h3>
+              <div id="log-container" class="log-container">
+                <!-- 日志将动态插入此处 -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Result Section -->
+        <section id="result-section" class="section" style="display: none;">
+          <div class="card result-card">
+            <div class="result-header">
+              <svg class="result-icon success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              <h2>处理完成</h2>
+            </div>
+
+            <p class="result-desc">您的论文已完成格式标准化处理。请下载以下文件：</p>
+
+            <div class="download-group">
+              <a id="download-docx" class="btn btn-primary" download>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                下载格式化论文 (.docx)
+              </a>
+              <a id="download-report" class="btn btn-secondary" download>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="16" y1="13" x2="8" y2="13"/>
+                  <line x1="16" y1="17" x2="8" y2="17"/>
+                  <polyline points="10 9 9 9 8 9"/>
+                </svg>
+                下载调整报告 (.md)
+              </a>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="alert alert-warning">
+              <strong>⚠️ 重要提示</strong>
+              <p>本系统仅辅助格式标准化，<strong>下载后必须人工核对</strong>以下内容：</p>
+              <ul>
+                <li>用 Word 打开文档，<strong>按 F9 更新目录页码</strong></li>
+                <li>核对各级标题的层级关系是否正确</li>
+                <li>检查参考文献中标记为 <code>[待补充]</code> 的缺失字段</li>
+                <li>确认页眉页脚内容符合学校要求</li>
+                <li>检查图表位置和题注是否正确</li>
+              </ul>
+              <p><strong>不可直接用于终版提交打印。</strong></p>
+            </div>
+
+            <button id="reset-btn" class="btn btn-secondary" style="margin-top: 24px;">
+              处理新文件
+            </button>
+          </div>
+        </section>
+
+        <!-- Format Spec Section -->
+        <section class="section format-spec">
+          <div class="card">
+            <h2>格式规范说明</h2>
+            <div class="spec-grid">
+              <div class="spec-item">
+                <h3>页面设置</h3>
+                <p>A4 纸张，页边距上下左右各 2.54cm</p>
+              </div>
+              <div class="spec-item">
+                <h3>正文字体</h3>
+                <p>中文宋体，英文 Times New Roman，小四号（12pt）</p>
+              </div>
+              <div class="spec-item">
+                <h3>标题层级</h3>
+                <p>一级标题三号黑体居中，二级标题四号黑体左对齐</p>
+              </div>
+              <div class="spec-item">
+                <h3>行距段落</h3>
+                <p>1.5 倍行距，首行缩进 2 字符</p>
+              </div>
+              <div class="spec-item">
+                <h3>参考文献</h3>
+                <p>GB/T 7714-2015 格式，五号字，悬挂缩进</p>
+              </div>
+              <div class="spec-item">
+                <h3>目录生成</h3>
+                <p>自动生成三级目录，支持页码自动更新</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <p>学术论文格式智能标准化平台 · 北京第二外国语学院</p>
+        <p class="footer-note">本系统仅辅助格式标准化，最终文档需人工复核</p>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/index.ts"></script>
+</body>
+</html>
